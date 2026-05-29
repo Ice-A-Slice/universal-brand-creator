@@ -1,0 +1,142 @@
+<!-- TEMPLATE INSTRUCTIONS FOR CLAUDE:
+- Holding-tier governance. Approval workflows, decision rights, exception handling.
+- Translate to user's chosen language. Remove all <!-- hint: ... --> comments.
+- 1500–2500 words.
+- This file is the one that prevents the holding system from rotting.
+-->
+
+# Brand Governance
+
+How decisions get made across {{Mother brand name}} and its sub-brands. This is the file that determines whether the brand system holds together or drifts.
+
+---
+
+## Roles
+
+| Role | Person | Authority |
+|---|---|---|
+| **Brand OS owner** | {{Name}} | Final decision on cross-brand questions and exceptions. Maintains `governance.md` and `semantic-map.md`. |
+| **Mother brand steward** | {{Name}} | Maintains mother brand files (`thebrand.md`, `voice.md`, `visual.md`, etc.) |
+| **Sub-brand stewards** | {{Names, one per sub-brand}} | Maintain their sub-brand's files |
+| **AI rules steward** | {{Name}} | Cross-brand AI rule consistency |
+| **Escalation authority** | {{Founder / CEO / Board}} | Final say on identity-level disputes |
+
+<!-- hint: NAME these people. "TBD" or "the team" is the death of governance. -->
+
+---
+
+## Decision matrix
+
+### Mother brand changes
+
+| Change type | Who proposes | Who approves |
+|---|---|---|
+| Typo, clarification | Any steward | Mother brand steward, edits directly |
+| New forbidden word, new rule | Any steward | Brand OS owner |
+| New principle, removed principle | Mother brand steward | Brand OS owner + escalation authority |
+| Identity-level (mission, vision, personality) | Brand OS owner | Escalation authority |
+
+### Sub-brand changes
+
+| Change type | Who proposes | Who approves |
+|---|---|---|
+| Sub-brand internal change that doesn't conflict with mother | Sub-brand steward | Sub-brand steward (edits directly), notify Brand OS owner |
+| Sub-brand change that overrides a mother rule | Sub-brand steward | Brand OS owner |
+| Sub-brand expansion (new audience, new product line) | Sub-brand steward | Brand OS owner |
+| Sub-brand retirement or merger | Brand OS owner | Escalation authority |
+
+### Cross-brand changes
+
+| Change type | Approval |
+|---|---|
+| New sub-brand creation | See "New sub-brand workflow" below |
+| Two sub-brands competing for same vocabulary | Brand OS owner adjudicates using `semantic-map.md` |
+| Joint launch / co-marketing | Brand OS owner + relevant sub-brand stewards |
+
+---
+
+## New sub-brand workflow
+
+When a new sub-brand is proposed:
+
+1. **Brief** — Proposer writes a 1–2 page brief: what is it, what audience, why it can't fit under an existing brand, where its mother-brand inheritance applies.
+2. **Architecture fit** — Check `architecture.md`. Does this fit our branded-house / house-of-brands / hybrid stance? If not, it's not a sub-brand discussion — it's an architecture discussion.
+3. **Semantic fit** — Check `semantic-map.md`. Does this conflict with existing sub-brands' territory?
+4. **Approval** — Brand OS owner + escalation authority sign off.
+5. **Build** — Run Tier-Medium (or Tier-Creative if the sub-brand is lore-driven) interview to produce sub-brand files at `brand-os/sub-brands/<slug>/`.
+6. **Inherit rules** — Sub-brand files always begin with an inheritance header pointing to mother files.
+
+A sub-brand created without this workflow is, by definition, off-brand. The first sign of a broken system is when sub-brands appear in market without governance approval.
+
+---
+
+## Sub-brand retirement workflow
+
+When a sub-brand is retired:
+
+1. **Decision and timing** — Brand OS owner + escalation authority decide and announce internally.
+2. **Audience migration plan** — Where do the sub-brand's customers go? Mother brand? Another sub-brand? Off the platform?
+3. **Asset migration** — Trademarks, accounts, content — what's preserved, what's deprecated.
+4. **Files** — Sub-brand folder moves to `brand-os/sub-brands/_retired/<slug>/`. Don't delete; future you may want the history.
+5. **Semantic map update** — Reassign the retired brand's vocabulary territory if relevant.
+
+---
+
+## Exception handling
+
+The rules will need to break for specific situations. The pattern:
+
+1. The person making the exception **writes a note** in `brand-os/_exceptions.md` (create if missing).
+2. After three similar exceptions, **the rule itself is reviewed** in the next quarterly.
+3. Exceptions that override identity-level rules require Brand OS owner approval *in advance*, not after.
+
+Pattern of unapproved exceptions = governance is broken. That's the early-warning signal.
+
+---
+
+## Dispute resolution
+
+When stakeholders disagree on a brand decision:
+
+1. **Tactical disputes** — Brand OS owner has tiebreaker.
+2. **Sub-brand vs. sub-brand disputes** — Brand OS owner adjudicates using mother brand and `semantic-map.md` as evidence.
+3. **Identity-level disputes** — Escalate to authority. Document the dispute and the decision rationale in this file's change log.
+
+The principle: better to make a wrong decision quickly and revise than to leave a sub-brand in ambiguity. Ambiguity is the most expensive state.
+
+---
+
+## Update cadence
+
+| Cadence | What happens |
+|---|---|
+| **Weekly** | AI rules steward reviews drift across all brands |
+| **Monthly** | Each steward reviews their files vs. recent work |
+| **Quarterly** | Cross-brand review — Brand OS owner + all stewards read `semantic-map.md` against real market presence |
+| **Annually** | Strategic review — does architecture still match business direction? |
+
+Calendar entries are mandatory. Memory is not governance.
+
+---
+
+## Change log
+
+| Date | What changed | Why | Approved by |
+|---|---|---|---|
+| {{Today's date}} | Initial governance established | {{Reason — typically: setting foundation, post-acquisition, post-restructure}} | {{Name}} |
+
+---
+
+## Failure modes (canaries)
+
+Watch for these — each one indicates the system is starting to break:
+
+- A sub-brand launches campaign that contradicts mother brand voice → Mother brand steward escalates.
+- Two sub-brands fight over the same audience or vocabulary → `semantic-map.md` is out of date.
+- A steward role is vacant for more than a month → Brand OS owner reassigns immediately.
+- AI output across brands starts sounding identical → AI rules per sub-brand need re-differentiation.
+- Quarterly review gets skipped → Schedule it on the brand owner's calendar, no exceptions.
+
+---
+
+*This file is the answer to "who gets to decide." If it's vague, governance doesn't exist.*
